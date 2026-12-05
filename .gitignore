@@ -1,0 +1,31 @@
+# Build & distribution artifacts
+dist/
+build/
+downloads/
+*.exe
+*.msi
+*.zip
+*.tar.gz
+*.sha256
+
+# Python & dev tools
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv313/
+venv/
+.tools/
+*.egg-info/
+.pytest_cache/
+
+# pgAdmin custom build & upstream clone
+pgadmin_custom/
+
+# Local runtime config, logs, backups, secrets
+*.log
+*.jsonl
+*.token
+*.bak*
+.env
+config.local.json

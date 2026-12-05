@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الدليل الشامل — PostGIS MCP for pgAdmin</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Tahoma", "Arial", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.7;
+    color: #1e293b;
+    background: #ffffff;
+    direction: rtl;
+    text-align: right;
+    margin: 0;
+    padding: 0;
+  }
+  .cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+    color: #ffffff;
+    padding: 28px 26px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #e0f2fe;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 9pt;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .cover h1 {
+    margin: 0 0 8px 0;
+    font-size: 22pt;
+    line-height: 1.3;
+    color: #ffffff;
+    border: none;
+  }
+  .cover p {
+    margin: 0;
+    font-size: 11pt;
+    color: #dbeafe;
+  }
+  .meta-bar {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    font-size: 9pt;
+    color: #bae6fd;
+  }
+  h2 {
+    color: #0f3d7a;
+    font-size: 14pt;
+    border-right: 4px solid #0284c7;
+    padding-right: 10px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h3 {
+    color: #1e3a8a;
+    font-size: 11.5pt;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 6px 0 10px 0;
+  }
+  ul, ol {
+    margin: 6px 0 12px 0;
+    padding-right: 22px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+  .ltr {
+    direction: ltr;
+    unicode-bidi: embed;
+    display: inline-block;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9.2pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+  }
+  pre {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.8pt;
+    line-height: 1.5;
+    padding: 11px 14px;
+    border-radius: 7px;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 8px 0 12px 0;
+    break-inside: avoid;
+  }
+  .prompt-box {
+    direction: rtl;
+    text-align: right;
+    background: #f0f9ff;
+    border: 1px solid #7dd3fc;
+    border-right: 5px solid #0284c7;
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-size: 10pt;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .callout {
+    padding: 10px 14px;
+    border-radius: 7px;
+    margin: 10px 0 12px 0;
+    break-inside: avoid;
+  }
+  .callout-info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-right: 4px solid #2563eb;
+  }
+  .callout-warn {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-right: 4px solid #d97706;
+  }
+  .callout-ok {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-right: 4px solid #059669;
+  }
+  .callout strong {
+    display: block;
+    margin-bottom: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.2pt;
+    break-inside: auto;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 9px;
+    vertical-align: top;
+  }
+  th {
+    background: #1e3a8a;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .step-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+  .step-num {
+    display: inline-block;
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 9pt;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+  a {
+    color: #0369a1;
+    text-decoration: underline;
+    word-break: break-all;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .footer-note {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 8.5pt;
+    color: #64748b;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="badge">سلسلة محاضرات: AI for Geospatial Data</div>
+  <h1>الدليل الشامل لتثبيت وتشغيل أداة<br>PostGIS MCP for pgAdmin</h1>
+  <p>إدارة قواعد بيانات PostgreSQL / PostGIS وإجراء التحليلات المكانية باللغة الطبيعية عبر Antigravity باستخدام وحدة مدمجة داخل pgAdmin 4</p>
+  <div class="meta-bar">
+    نظام التشغيل المستهدف: Windows 10 / 11 (64-bit) &nbsp;|&nbsp; الإصدار: 0.1.0 &nbsp;|&nbsp; الوكيل: Google Antigravity (App &amp; IDE)
+  </div>
+</div>
+
+<h2>1. فكرة الأداة ببساطة (للمبتدئين)</h2>
+<p>لكي تفهم كيف تعمل المنظومة بوضوح قبل التثبيت، إليك دور كل مكون:</p>
+<ul>
+  <li><strong>PostgreSQL:</strong> هو نظام إدارة قواعد البيانات نفسه (الخادم الذي يحفظ الجداول والبيانات ويعمل في الخلفية كخدمة Windows).</li>
+  <li><strong>PostGIS:</strong> هو إضافة مكانية تُفعَّل داخل قاعدة البيانات لتحويلها إلى قاعدة بيانات جغرافية (تخزن النقاط والخطوط والمضلعات ونظم الإحداثيات وتحسب المسافات والتقاطعات).</li>
+  <li><strong>pgAdmin 4:</strong> هو برنامج الإدارة الرسومي لـ PostgreSQL. تأتي أداة <strong>PostGIS MCP</strong> مدمجة بداخله كوحدة إدارة للربط، ومراقبة السجلات، وضبط الصلاحيات، وتشغيل/إيقاف الخادم.</li>
+  <li><strong>Antigravity (App أو IDE):</strong> هو الوكيل الذكي الذي تكتب له طلباتك باللغة العربية، فيتصل بأداتنا عبر بروتوكول <span class="ltr">MCP</span>، وتقوم أداتنا بالتنفيذ الفعلي على قاعدة البيانات وإرجاع النتائج الحقيقية إلى Antigravity.</li>
+</ul>
+
+<div class="callout callout-info">
+  <strong>أين تتم المحادثة؟</strong>
+  جميع الأسئلة والأوامر والنتائج تكون <strong>داخل Antigravity فقط</strong>. أما نافذة <span class="ltr">PostGIS MCP</span> داخل pgAdmin فهي لوحة تحكم وإدارة ومراقبة وليست نافذة دردشة.
+</div>
+
+<h2>2. المتطلبات الأساسية التي يثبّتها المستخدم فقط (مع الإصدارات والروابط)</h2>
+<p>المستخدم النهائي يثبّت <strong>أربعة برامج/حزم فقط</strong> على Windows 64-bit، ولا يحتاج تثبيت أي أدوات تطوير:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:20%">المكون</th>
+      <th style="width:18%">الإصدار الموصى به</th>
+      <th style="width:37%">الروابط الرسمية للتنزيل</th>
+      <th style="width:25%">ملاحظات</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. PostgreSQL</strong></td>
+      <td><span class="ltr">18.7-3 (x64)</span></td>
+      <td>
+        صفحة التحميل الرسمية:<br>
+        <a href="https://www.postgresql.org/download/windows/"><span class="ltr">postgresql.org/download/windows</span></a><br>
+        صفحة مثبتات EDB:<br>
+        <a href="https://www.enterprisedb.com/downloads/postgres-postgresql-downloads"><span class="ltr">enterprisedb.com/.../postgres-postgresql-downloads</span></a><br>
+        الرابط المباشر لـ 18.7-3:<br>
+        <a href="https://get.enterprisedb.com/postgresql/postgresql-18.7-3-windows-x64.exe"><span class="ltr">postgresql-18.7-3-windows-x64.exe</span></a>
+      </td>
+      <td>يثبّت الخادم + الأدوات (<span class="ltr">psql, pg_dump</span>) + pgAdmin الأصلي.</td>
+    </tr>
+    <tr>
+      <td><strong>2. PostGIS</strong></td>
+      <td><span class="ltr">3.7.0-3 (pg18 x64)</span></td>
+      <td>
+        فهرس OSGeo الرسمي لـ PG18:<br>
+        <a href="https://download.osgeo.org/postgis/windows/pg18/"><span class="ltr">download.osgeo.org/postgis/windows/pg18/</span></a><br>
+        الرابط المباشر للحزمة:<br>
+        <a href="https://download.osgeo.org/postgis/windows/pg18/postgis-bundle-pg18x64-setup-3.7.0-3.exe"><span class="ltr">postgis-bundle-pg18x64-setup-3.7.0-3.exe</span></a>
+      </td>
+      <td>يجب أن يطابق إصدار PostgreSQL الرئيسي (18 مع pg18). يمكن أيضًا تنزيله من Stack Builder.</td>
+    </tr>
+    <tr>
+      <td><strong>3. إضافتنا</strong></td>
+      <td><span class="ltr">PostGISMCP-Setup.exe (0.1.0)</span></td>
+      <td>الملف الموزَّع للجمهور / المحاضرة:<br><span class="ltr">PostGISMCP-Setup.exe</span></td>
+      <td>حزمة مكتملة تتضمن خادم MCP ومكتبات GIS ونسخة pgAdmin المخصصة المدمجة.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Antigravity</strong></td>
+      <td>App <span class="ltr">2.38+</span> أو IDE <span class="ltr">2.8+</span></td>
+      <td>الموقع الرسمي:<br><a href="https://antigravity.google"><span class="ltr">https://antigravity.google</span></a></td>
+      <td>الوكيل الذي يرسل الأوامر عبر <span class="ltr">MCP (STDIO)</span>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-ok">
+  <strong>ما الذي لا يحتاج المستخدم لتثبيته نهائيًا؟</strong>
+  لا تطلب هذه الأداة من المستخدم تثبيت: <strong>Python</strong>، أو <strong>Node.js / npm</strong>، أو <strong>GDAL / OGR</strong> منفصل، أو <strong>.NET Runtime</strong>، أو <strong>Docker / WSL</strong>، أو <strong>Git</strong>، أو أي حزم <span class="ltr">pip</span>. كل تبعيات منتجنا مضمّنة مسبقًا داخل <span class="ltr">PostGISMCP-Setup.exe</span>.
+</div>
+
+<div class="page-break"></div>
+
+<h2>3. خطوات التثبيت التفصيلية على Windows</h2>
+
+<div class="step-card">
+  <h3><span class="step-num">الخطوة 1</span> تثبيت PostgreSQL 18.7</h3>
+  <ol>
+    <li>شغّل ملف <span class="ltr">postgresql-18.7-3-windows-x64.exe</span> ووافق على نافذة صلاحيات المسؤول (<strong>UAC</strong>).</li>
+    <li>اترك مجلد التثبيت الافتراضي: <span class="ltr">C:\Program Files\PostgreSQL\18</span>.</li>
+    <li>اترك كل المكونات محددة (<span class="ltr">PostgreSQL Server, pgAdmin 4, Stack Builder, Command Line Tools</span>).</li>
+    <li>أدخل <strong>كلمة مرور قوية</strong> للمستخدم الرئيسي <span class="ltr">postgres</span> واحفظها جيدًا (ستحتاجها للاتصال).</li>
+    <li>اترك المنفذ (<strong>Port</strong>) على القيمة الافتراضية <span class="ltr">5432</span>، واللغة/الـ Locale على <span class="ltr">[Default locale]</span>.</li>
+    <li>في الشاشة الأخيرة، أزل علامة الصح من <em>Launch Stack Builder at exit</em> ثم اضغط <strong>Finish</strong>.</li>
+  </ol>
+</div>
+
+<div class="step-card">
+  <h3><span class="step-num">الخطوة 2</span> تثبيت PostGIS 3.7.0 لـ PostgreSQL 18</h3>
+  <ol>
+    <li>شغّل ملف <span class="ltr">postgis-bundle-pg18x64-setup-3.7.0-3.exe</span> ووافق على UAC والرخصة (<strong>I Agree</strong>).</li>
+    <li>في شاشة اختيار المكونات: أبقِ <span class="ltr">PostGIS Bundle</span> و<span class="ltr">Register PROJ_LIB</span> و<span class="ltr">Register GDAL_DATA</span> و<span class="ltr">Enable Key GDAL Drivers</span> و<span class="ltr">Allow Out-db Rasters</span> و<span class="ltr">Register SSL Bundle</span> محددة كما هي.</li>
+    <li>تأكد أن مسار الوجهة هو <span class="ltr">C:\Program Files\PostgreSQL\18</span> واضغط <strong>Install</strong>.</li>
+  </ol>
+</div>
+
+<div class="step-card">
+  <h3><span class="step-num">الخطوة 3</span> تثبيت أداة PostGIS MCP (<span class="ltr">PostGISMCP-Setup.exe</span>)</h3>
+  <ol>
+    <li>شغّل <span class="ltr">PostGISMCP-Setup.exe</span>. لا يحتاج صلاحيات مدير النظام إذا ثُبّت في مجلد المستخدم الافتراضي <span class="ltr">%LOCALAPPDATA%\Programs\PostGIS MCP</span>.</li>
+    <li>في شاشة المهام (<strong>Select Additional Tasks</strong>)، أبقِ الخيارين محددين:
+      <ul>
+        <li><strong>Create a Desktop shortcut for PostGIS MCP (pgAdmin 4)</strong></li>
+        <li><strong>Automatically configure Antigravity mcp_config.json</strong> (يضيف خادمنا فقط بعد أخذ نسخة احتياطية ويحافظ على خوادمك الأخرى).</li>
+      </ul>
+    </li>
+    <li>بعد التثبيت، سيظهر لك اختصار مستقل باسم <strong><span class="ltr">PostGIS MCP (pgAdmin 4)</span></strong> على سطح المكتب وفي قائمة ابدأ.</li>
+  </ol>
+</div>
+
+<div class="callout callout-warn">
+  <strong>تنبيه مهم حول pgAdmin:</strong>
+  لديك على الجهاز اختصاران: <span class="ltr">pgAdmin 4</span> الأصلي (الذي نزل مع PostgreSQL) و<strong><span class="ltr">PostGIS MCP (pgAdmin 4)</span></strong> (نسختنا المخصصة التي تحوي وحدة الربط). افتح دائمًا <strong><span class="ltr">PostGIS MCP (pgAdmin 4)</span></strong> عند استخدام الأداة. لا يتم المساس بإعدادات pgAdmin الأصلي أبدًا.
+</div>
+
+<h2>4. الربط مع Antigravity (App و IDE)</h2>
+
+<p>يدعم Antigravity 2.x ربط أدوات MCP المحلية عبر نقل <strong>STDIO</strong> من خلال ملف الإعدادات <span class="ltr">mcp_config.json</span>. المساران الفعليان اللذان يستخدمهما Antigravity على Windows هما:</p>
+<ul>
+  <li><strong>Antigravity App:</strong> <span class="ltr">C:\Users\&lt;USER&gt;\.gemini\antigravity\mcp_config.json</span></li>
+  <li><strong>Antigravity IDE / Config:</strong> <span class="ltr">C:\Users\&lt;USER&gt;\.gemini\config\mcp_config.json</span></li>
+</ul>
+
+<h3>أ) الربط التلقائي (المُفضّل)</h3>
+<p>يتم الربط تلقائيًا إذا حددت خيار الإعداد التلقائي أثناء التثبيت، أو بالضغط على زر <strong>Auto-Configure Antigravity</strong> داخل pgAdmin (تبويب <em>Antigravity Setup</em>). يقوم هذا الإجراء بـ:</p>
+<ol>
+  <li>إنشاء نسخة احتياطية مؤرخة مثل <span class="ltr">mcp_config.json.bak-postgis-mcp-...</span></li>
+  <li>إضافة المفتاح <span class="ltr">"postgis-mcp"</span> فقط دون تعديل أو حذف أي خوادم أخرى (مثل <span class="ltr">arcgis-pro</span>).</li>
+</ol>
+
+<h3>ب) الربط اليدوي (نسخ الإعداد الجاهز)</h3>
+<p>إذا أردت إضافته يدويًا، أضف المقطع التالي داخل <span class="ltr">"mcpServers"</span> في ملف <span class="ltr">mcp_config.json</span> (مع استبدال <span class="ltr">&lt;USER&gt;</span> باسم مستخدم Windows لديك إذا كان التثبيت داخل مجلد المستخدم):</p>
+<pre>{
+  "mcpServers": {
+    "postgis-mcp": {
+      "command": "C:\\Users\\&lt;USER&gt;\\AppData\\Local\\Programs\\PostGIS MCP\\mcp-server\\postgis-mcp-server.exe",
+      "args": [
+        "--stdio"
+      ]
+    }
+  }
+}</pre>
+
+<h3>ج) خطوة التفعيل داخل Antigravity App أو IDE</h3>
+<ol>
+  <li>افتح <strong>Antigravity</strong> (أو أعد تشغيله مرة واحدة بعد التثبيت).</li>
+  <li>من القائمة الجانبية/خيارات الإضافات افتح: <strong><span class="ltr">Additional Options (...) &gt; MCP Servers</span></strong>.</li>
+  <li>تأكد من ظهور <strong><span class="ltr">postgis-mcp</span></strong> وأن حالته متصلة وتظهر أدواته الـ <strong>34</strong>. (إذا ظهرت نافذة طلب موافقة على تشغيل أدوات MCP، اضغط موافقة).</li>
+</ol>
+
+<div class="page-break"></div>
+
+<h2>5. طريقة التشغيل والاستخدام خطوة بخطوة</h2>
+
+<h3>المرحلة الأولى: إعداد الربط من داخل pgAdmin</h3>
+<ol>
+  <li>افتح اختصار <strong><span class="ltr">PostGIS MCP (pgAdmin 4)</span></strong> من سطح المكتب أو قائمة Start.</li>
+  <li>من الشجرة اليسرى (<span class="ltr">Object Explorer</span>) افتح أو حدد السيرفر (مثل <span class="ltr">PostgreSQL 18</span>)، أو افتح القائمة العلوية مباشرة: <strong><span class="ltr">Tools &rarr; PostGIS MCP...</span></strong></li>
+  <li>ستظهر نافذة <strong><span class="ltr">PostGIS MCP Control Center</span></strong> وفيها 5 تبويبات:</li>
+</ol>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:26%">التبويب</th>
+      <th style="width:74%">الوظيفة وماذا تفعل بداخله</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Connection &amp; Status</strong></td>
+      <td>اختيار السيرفر وقاعدة البيانات المستهدفة (أو إدخال <span class="ltr">Host=127.0.0.1</span> و<span class="ltr">Port=5432</span> و<span class="ltr">Username=postgres</span>)، كتابة كلمة المرور مع تفعيل خيار <strong>Remember encrypted (Windows DPAPI)</strong> لحفظها مشفّرة لمستخدمك فقط، ثم الضغط على <strong>Save &amp; Apply Binding</strong> ثم <strong>Test Connection &amp; PostGIS</strong>. ومن الأزرار العلوية تضغط <strong>Start MCP</strong> / <strong>Stop MCP</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>2. Antigravity Setup</strong></td>
+      <td>يعرض مسارات <span class="ltr">mcp_config.json</span> المكتشفة ومقطع JSON الجاهز للنسخ مع زر <strong>Auto-Configure Antigravity</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Available Tools</strong></td>
+      <td>يعرض قائمة جميع الأدوات المتاحة لـ Antigravity (34 أداة) مع وصف كل أداة.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Operations &amp; Error Log</strong></td>
+      <td>سجل حي لجميع العمليات المنفذة عبر MCP أو pgAdmin (مع تصفية <span class="ltr">All / Success / Errors</span> وحجب تام لأي كلمات مرور).</td>
+    </tr>
+    <tr>
+      <td><strong>5. Permissions &amp; Limits</strong></td>
+      <td>تحديد وضع الصلاحيات (<span class="ltr">read_only</span> أو <span class="ltr">read_write</span> أو <span class="ltr">admin</span>)، السماح بإنشاء قواعد/جداول، اشتراط تأكيد للعمليات المدمّرة، المهلة الزمنية (<span class="ltr">statement_timeout_ms</span>)، الحد الأقصى للصفوف (<span class="ltr">max_rows</span>)، والمجلدات المسموحة للاستيراد والتصدير.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>المرحلة الثانية: تنفيذ الأوامر باللغة الطبيعية داخل Antigravity</h3>
+<p>افتح محادثة جديدة في <strong>Antigravity</strong> وتأكد أن شارة pgAdmin في الأعلى هي <strong><span class="ltr">MCP Running</span></strong>. الآن اكتب طلباتك بالعربية مباشرة!</p>
+
+<div class="prompt-box">
+  <strong>المثال العملي الكامل (مجهّز مع البيانات التدريبية المرفقة):</strong><br>
+  «أنشئ قاعدة <span class="ltr">GIS_Demo</span>، وفعّل <span class="ltr">PostGIS</span>، واستورد طبقات الأراضي والمدارس والطرق من الملفات الموجودة في <span class="ltr">C:\Users\&lt;USER&gt;\AppData\Local\Programs\PostGIS MCP\sample_data</span> (<span class="ltr">parcels.shp</span> و <span class="ltr">schools.csv</span> بحقول <span class="ltr">lon</span> و <span class="ltr">lat</span> بنظام <span class="ltr">4326</span> و <span class="ltr">roads.gpkg</span>)، وسجّل بياناتها الوصفية. استخرج الأراضي الواقعة على مسافة 500 متر من المدارس، واحفظ النتيجة كطبقة جديدة باسم <span class="ltr">parcels_near_schools</span> وصدّرها بصيغة <span class="ltr">GeoPackage</span> إلى <span class="ltr">C:\Users\&lt;USER&gt;\AppData\Local\PostGISMCP\workspace\parcels_near_schools.gpkg</span>.»
+</div>
+
+<h4>أمثلة طلبات أخرى يمكنك تجربتها بالعربي:</h4>
+<ul>
+  <li>«افحص اتصال القاعدة وأخبرني بإصدار PostgreSQL وPostGIS وصلاحيات المستخدم الحالي.»</li>
+  <li>«اعرض جميع الجداول والطبقات في قاعدة <span class="ltr">GIS_Demo</span> مع نوع الشكل الهندسي ونظام الإحداثيات <span class="ltr">SRID</span>.»</li>
+  <li>«افحص جودة طبقة الأراضي وتأكد هل بها أشكال غير صالحة أو مكررة أو إحداثيات فارغة.»</li>
+  <li>«أنشئ منطقة عازلة (Buffer) بعرض 300 متر حول المدارس واحفظها في طبقة جديدة.»</li>
+  <li>«فسّر خطة تنفيذ استعلام البحث عن الأراضي القريبة من المدارس باستخدام <span class="ltr">EXPLAIN</span> دون تعديل البيانات.»</li>
+  <li>«خذ نسخة احتياطية من قاعدة <span class="ltr">GIS_Demo</span> وتحقق من سلامتها.»</li>
+</ul>
+
+<h2>6. الصيغ المدعومة والقيود الفعلية</h2>
+<table>
+  <thead>
+    <tr>
+      <th>الصيغة</th>
+      <th>النوع</th>
+      <th>الاستيراد / التصدير</th>
+      <th>القيود والتنبيهات المهمة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>GeoPackage (.gpkg)</strong></td>
+      <td>Vector</td>
+      <td>قراءة وكتابة</td>
+      <td>الصيغة الموصى بها: تحفظ الأسماء الطويلة وUTF-8 والـ SRID والفهارس.</td>
+    </tr>
+    <tr>
+      <td><strong>Shapefile (.shp)</strong></td>
+      <td>Vector</td>
+      <td>قراءة وكتابة</td>
+      <td>تحتاج ملفات <span class="ltr">.dbf / .shx / .prj</span>؛ أسماء الحقول تُقصّ إلى 10 أحرف؛ حد 2GB.</td>
+    </tr>
+    <tr>
+      <td><strong>GeoJSON / KML / KMZ / GML</strong></td>
+      <td>Vector</td>
+      <td>قراءة وكتابة</td>
+      <td>GeoJSON وKML/KMZ يعتمدان <span class="ltr">EPSG:4326</span> ويتم التحويل إليهما مع التنبيه.</td>
+    </tr>
+    <tr>
+      <td><strong>File Geodatabase (.gdb)</strong></td>
+      <td>Vector</td>
+      <td>قراءة وكتابة</td>
+      <td>عبر <span class="ltr">OpenFileGDB</span>؛ لا تُحفظ قواعد الـ Domains/Subtypes الخاصة بـ Esri.</td>
+    </tr>
+    <tr>
+      <td><strong>CSV / Excel (.xlsx)</strong></td>
+      <td>جداول</td>
+      <td>قراءة وكتابة</td>
+      <td>لتحويلها لنقاط مكانية يجب تحديد أعمدة <span class="ltr">X/Y</span> (أو <span class="ltr">WKT</span>) والـ <span class="ltr">SRID</span> صراحةً.</td>
+    </tr>
+    <tr>
+      <td><strong>DXF (.dxf)</strong></td>
+      <td>CAD</td>
+      <td>قراءة وكتابة</td>
+      <td>يُعامل كـ CAD (يفتقد CRS فيطلب <span class="ltr">SRID</span> صريحًا، والمنحنيات تُحوّل لمضلعات خطية).</td>
+    </tr>
+    <tr>
+      <td><strong>DWG (.dwg)</strong></td>
+      <td>CAD</td>
+      <td>غير مدعوم</td>
+      <td>ممنوع التضمين لقيود ترخيص Autodesk/ODA؛ حوّله أولًا إلى <span class="ltr">DXF</span>.</td>
+    </tr>
+    <tr>
+      <td><strong>GeoTIFF (.tif / .tiff)</strong></td>
+      <td>Raster</td>
+      <td>فحص + تحميل PostGIS Raster</td>
+      <td>الفحص عبر <span class="ltr">rasterio</span>، والتحميل عبر <span class="ltr">raster2pgsql</span> عند تفعيل <span class="ltr">postgis_raster</span>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7. الأمان، وإعادة التشغيل، والتحديث، والإزالة، وحل المشاكل</h2>
+<ul>
+  <li><strong>الأمان وحماية العمليات المدمّرة:</strong> أي عملية <span class="ltr">DROP</span> أو <span class="ltr">TRUNCATE</span> أو <span class="ltr">REPLACE</span> أو <span class="ltr">DELETE/UPDATE</span> بلا شرط <span class="ltr">WHERE</span> تتوقف وتُصدر رمز تأكيد (<span class="ltr">confirmation_token</span>) مرتبطًا بالعملية ونطاقها، ولا تُنفّذ إلا بعد موافقتك.</li>
+  <li><strong>بعد إعادة تشغيل Windows:</strong> خدمة <span class="ltr">postgresql-x64-18</span> تعمل تلقائيًا. إذا كنت قد فعّلت حفظ كلمة المرور المشفّر (<span class="ltr">Windows DPAPI</span>)، يعمل Antigravity مباشرةً مع خادم MCP حتى دون الحاجة لإعادة إدخال كلمة المرور.</li>
+  <li><strong>التحديث والإزالة:</strong> تشغيل إصدار جديد من <span class="ltr">PostGISMCP-Setup.exe</span> يحافظ على إعداداتك. أما الإزالة من Windows فتزيل ملفاتنا ومدخل <span class="ltr">postgis-mcp</span> فقط من <span class="ltr">mcp_config.json</span>، ولا تمس PostgreSQL أو قواعد بياناتك أو pgAdmin الأصلي أو خوادم MCP الأخرى.</li>
+  <li><strong>حل مشكلة شائعة — «MCP Service is paused/stopped»:</strong> افتح <span class="ltr">PostGIS MCP (pgAdmin 4)</span> ← <span class="ltr">Tools &rarr; PostGIS MCP...</span> واضغط <strong>Start MCP</strong>.</li>
+  <li><strong>حل مشكلة شائعة — «Tool PostGIS MCP... باهت/غير مفعل»:</strong> حدد السيرفر <span class="ltr">PostgreSQL 18</span> من الشجرة اليسرى (<span class="ltr">Object Explorer</span>) ثم افتح قائمة <span class="ltr">Tools</span>.</li>
+</ul>
+
+<div class="footer-note">
+  PostGIS MCP for pgAdmin &mdash; دليل الاستخدام العربي &mdash; سلسلة محاضرات AI for Geospatial Data
+</div>
+
+</body>
+</html>
